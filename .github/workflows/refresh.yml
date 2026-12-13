@@ -39,4 +39,19 @@ jobs:
           git add index.html src/data
           git diff --cached --quiet && { echo "no changes"; exit 0; }
           git commit -m "Dashboard refresh $(TZ=Asia/Kolkata date '+%d %b %H:%M IST')"
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3; do
+            git pull --rebase -q && git push && exit 0
+            # The rebase failed: both runs rewrite the generated index.html,
+            # so the stale commit cannot be replayed onto the new one.
+            # Drop it, re-render on top of the latest commit, and try again.
+            git rebase --abort 2>/dev/null || true
+            BRANCH=$(git rev-parse --abbrev-ref HEAD)
+            git fetch origin
+            git reset --hard "origin/$BRANCH"
+            python3 src/render.py && cp src/out/index.html index.html
+            git add index.html src/data
+            git diff --cached --quiet && { echo "no changes after re-render"; exit 0; }
+            git commit -m "Dashboard refresh $(TZ=Asia/Kolkata date '+%d %b %H:%M IST')"
+            sleep 5
+          done
+          exit 1

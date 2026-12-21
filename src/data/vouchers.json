@@ -1,13 +1,5 @@
 [
  {
-  "name": "Club Marriott membership coupon",
-  "value": 11800,
-  "currency": "₹",
-  "expiry": "2026-12-25",
-  "priority": true,
-  "owner": ""
- },
- {
   "name": "Taj Experiences gift card",
   "value": 5000,
   "currency": "₹",
@@ -46,5 +38,29 @@
   "expiry": "2027-08-21",
   "priority": false,
   "owner": "Aditi"
+ },
+ {
+  "name": "Swiggy Money voucher",
+  "value": 4000,
+  "currency": "₹",
+  "expiry": "2027-06-11",
+  "priority": false,
+  "owner": ""
+ },
+ {
+  "name": "Zomato gift card",
+  "value": 2000,
+  "currency": "₹",
+  "expiry": "2027-12-14",
+  "priority": false,
+  "owner": ""
+ },
+ {
+  "name": "Zepto voucher",
+  "value": 4000,
+  "currency": "₹",
+  "expiry": "2027-12-31",
+  "priority": false,
+  "owner": ""
  }
 ]
